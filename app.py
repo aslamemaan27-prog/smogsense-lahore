@@ -60,9 +60,9 @@ other = "clarity" if station == "embassy" else "embassy"
 ho = hourly[other]; ho = ho[(ho.time >= t0) & (ho.time < t1)]
 
 fig = go.Figure()
-fig.add_trace(go.Scatter(x=h.time, y=h.pm25, mode="lines", name=f"{station.title()} (measured)", line=dict(color=PURPLE, width=2)))
+fig.add_trace(go.Scatter(x=h.time, y=h.pm25, mode="lines", name=f"{station.title()} (measured)", line=dict(color=PURPLE, width=2), hovertemplate="%{y:.0f} µg/m³"))
 if len(ho):
-    fig.add_trace(go.Scatter(x=ho.time, y=ho.pm25, mode="lines", name=f"{other.title()} (second station)", line=dict(color=AMBER, width=1.5, dash="dot")))
+    fig.add_trace(go.Scatter(x=ho.time, y=ho.pm25, mode="lines", name=f"{other.title()} (second station)", line=dict(color=AMBER, width=1.5, dash="dot"), hovertemplate="%{y:.0f} µg/m³"))
 ev = events[(events.station == station) & (events.end >= t0) & (events.start < t1)]
 for cls, (col, label) in CLASS_STYLE.items():
     e = ev[ev.evidence_class == cls]
